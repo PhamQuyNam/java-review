@@ -54,3 +54,19 @@ Khi xảy ra xung đột phiên bản giữa các dependency, Maven áp dụng t
 ### 2. khi nào dùng @BeforeAll và khi nào dùng @BeforeEach 
 * dùng @BeforeAll khi mở kết nối test 1 lần 
 * dùng @BeforeEach khi mở kết nối trước mỗi test method
+
+# Week1-day4: JUnit, test biên, assertThrows, TDD
+
+## 1. Vì sao phải test cả hai phía của một mốc (ví dụ 89 và 90)?
+* **Bắt lỗi lệch 1 đơn vị (*Off-by-one error*):** Lập trình viên rất dễ gõ nhầm giữa `>` và `>=` (hoặc `<` và `<=`).
+* **Xác định chuẩn ranh giới chuyển trạng thái:** Hai giá trị sát nhau ở hai bên mốc ($N$ và $N-1$) là vị trí nhạy cảm nhất. Test `90` để đảm bảo mốc trên nhận đúng, và test `89` để đảm bảo không bị "ăn lấn" sang điều kiện của mốc trên.
+
+## 2. `assertThrows` tốt hơn dùng `try/catch` trong test ở điểm nào?
+* **Không bị lọt lỗi:** Nếu code không ném ngoại lệ, `assertThrows` sẽ đánh dấu test **FAIL** ngay lập tức. Trong khi đó, `try/catch` sẽ âm thầm chạy qua và báo **PASS SAI** (nếu lập trình viên quên gọi `fail()`).
+* **Ngắn gọn, rõ nghĩa:** Viết gọn gàng trong 1 dòng biểu thức Lambda thay vì phải dựng cả khối `try/catch/fail` rườm rà.
+* **Dễ kiểm tra thông tin Exception:** Trả về chính đối tượng Exception để kiểm tra tiếp message hoặc nguyên nhân lỗi (ví dụ: `assertEquals("...", ex.getMessage())`).
+
+## 3. Ba bước của TDD (Chu trình RED – GREEN – REFACTOR)
+* **Bước 1 (RED – Đỏ):** Viết test cho tính năng mới trước khi viết code thật. Chạy test và test **phải FAIL** (hoặc lỗi biên dịch vì hàm chưa tồn tại).
+* **Bước 2 (GREEN – Xanh):** Viết code nghiệp vụ **tối thiểu vừa đủ** vào class chính để test chuyển sang **PASS**.
+* **Bước 3 (REFACTOR – Tối ưu):** Dọn dẹp, tái cấu trúc mã nguồn (xóa code trùng lặp, tối ưu thuật ngữ/tên biến) nhưng đảm bảo toàn bộ bộ test **vẫn tiếp tục xanh**.
