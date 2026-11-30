@@ -70,3 +70,10 @@ Khi xảy ra xung đột phiên bản giữa các dependency, Maven áp dụng t
 * **Bước 1 (RED – Đỏ):** Viết test cho tính năng mới trước khi viết code thật. Chạy test và test **phải FAIL** (hoặc lỗi biên dịch vì hàm chưa tồn tại).
 * **Bước 2 (GREEN – Xanh):** Viết code nghiệp vụ **tối thiểu vừa đủ** vào class chính để test chuyển sang **PASS**.
 * **Bước 3 (REFACTOR – Tối ưu):** Dọn dẹp, tái cấu trúc mã nguồn (xóa code trùng lặp, tối ưu thuật ngữ/tên biến) nhưng đảm bảo toàn bộ bộ test **vẫn tiếp tục xanh**.
+
+# Week1-day5: Tìm lõi bằng test, Git merge và rebase
+
+## 1. tìm lỗi băng test
+viết test theo đặc tả để check logic code
+## 2. tìm hiểu về merge và rebase
+sự khác nhau về mã băm của các nhánh
